@@ -8,14 +8,37 @@ Cualquier persona puede avisar de humo o fuego por WhatsApp, con texto, una foto
 
 [![n8n](https://img.shields.io/badge/n8n-Workflow-orange?style=flat-square)](https://n8n.io/)
 [![Gemini AI](https://img.shields.io/badge/Gemini-2.5_Flash_Lite-4285F4?style=flat-square&logo=google)](https://ai.google.dev)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Business_API-25D366?style=flat-square&logo=whatsapp)](https://developers.facebook.com/docs/whatsapp)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql)](https://www.postgresql.org/)
-[![PostGIS](https://img.shields.io/badge/PostGIS-3.4-4169E1?style=flat-square)](https://postgis.net/)
-[![Google Maps](https://img.shields.io/badge/Google_Maps-Geocoding-4285F4?style=flat-square&logo=googlemaps)](https://mapsplatform.google.com/)
-[![OpenWeatherMap](https://img.shields.io/badge/OpenWeatherMap-API-FC4C02?style=flat-square)](https://openweathermap.org/api)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Pilot_Ready-22c55e?style=flat-square)](https://github.com/alejandro-orbis)
+[![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-4169E1?style=flat-square&logo=postgresql)](https://postgis.net/)
 [![CI](https://github.com/alejandro-orbis/Wildfire-Sentinel-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/alejandro-orbis/Wildfire-Sentinel-AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+---
+
+## ⚡ Inicio rápido
+
+**Comprueba la lógica en 30 segundos** (sin n8n ni claves de API):
+
+```bash
+git clone https://github.com/alejandro-orbis/Wildfire-Sentinel-AI.git
+cd Wildfire-Sentinel-AI
+node tests/code-nodes.test.js
+```
+
+**Pon en marcha el sistema completo** (unos 30 minutos; necesita n8n, PostgreSQL + PostGIS y una app de WhatsApp Business):
+
+1. Crea la base de datos con `database/schema.sql`, `triggers.sql` e `indexes.sql`
+2. Importa los 3 workflows de `workflows/` en n8n
+3. Añade las credenciales y variables de entorno de `.env.example`
+4. Apunta el webhook de WhatsApp a tu URL de n8n
+5. Envía un mensaje como *"Hay humo cerca de unas casas"* y el bot te pedirá la ubicación
+
+Pasos completos: [Instalación](#-instalación)
+
+### 📱 Míralo en acción
+
+| Foto analizada con Gemini Vision | Caso completado con la ubicación |
+|---|---|
+| <img src="assets/screenshots/gemini_vision_whatsapp.png" alt="Gemini Vision" width="320"> | <img src="assets/screenshots/gemini_vision_case_updated.png" alt="Caso actualizado" width="320"> |
 
 ---
 
@@ -229,10 +252,6 @@ node tests/code-nodes.test.js
 | Arquitectura | Core workflow |
 |---|---|
 | ![Architecture](assets/screenshots/workflow_architecture_overview.png) | ![Core Workflow](assets/screenshots/core_workflow_engine.png) |
-
-| Foto analizada con Gemini Vision | Caso completado con la ubicación |
-|---|---|
-| <img src="assets/screenshots/gemini_vision_whatsapp.png" alt="Gemini Vision" width="320"> | <img src="assets/screenshots/gemini_vision_case_updated.png" alt="Case updated" width="320"> |
 
 | Routing IA | Alerta de incendio |
 |---|---|
